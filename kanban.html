@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="kanban-container">
+    <!-- Floating decorative elements -->
+    <svg class="bg-decoration floating" style="position: fixed; top: 10%; left: 5%; width: 150px; height: 150px; opacity: 0.08; z-index: 2;" viewBox="0 0 100 100">
+        <rect x="10" y="10" width="30" height="30" fill="none" stroke="white" stroke-width="1.5"/>
+        <rect x="50" y="10" width="30" height="30" fill="none" stroke="white" stroke-width="1.5"/>
+        <rect x="10" y="50" width="30" height="30" fill="none" stroke="white" stroke-width="1.5"/>
+        <rect x="50" y="50" width="30" height="30" fill="none" stroke="white" stroke-width="1.5"/>
+    </svg>
+
+    <svg class="bg-decoration floating" style="position: fixed; bottom: 10%; right: 5%; width: 200px; height: 200px; opacity: 0.06; z-index: 2;" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="1"/>
+        <circle cx="50" cy="50" r="30" fill="none" stroke="white" stroke-width="0.8"/>
+        <circle cx="50" cy="50" r="20" fill="none" stroke="white" stroke-width="0.6"/>
+        <circle cx="50" cy="50" r="10" fill="none" stroke="white" stroke-width="0.4"/>
+    </svg>
+
+    <!-- Header -->
+    <div class="kanban-header">
+        <span style="font-size: 36px; margin-right: 15px;">📊</span>
+        <div>
+            <h1 class="kanban-title">My Kanban Board</h1>
+            <p style="font-size: 12px; margin: 0; opacity: 0.9;">Organize your tasks efficiently</p>
+        </div>
+        <div style="flex:1"></div>
+        <div class="kanban-toolbar" style="display:flex;gap:10px;align-items:center;margin-right:12px;">
+                        <input id="task-search" placeholder="Search tasks..." style="padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);width:220px;background:rgba(255,255,255,0.06);color:white" />
+                        <select id="priority-filter" style="padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.06);color:white">
+                            <option value="all">All priorities</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+            <button id="export-btn" class="logout-btn" title="Export tasks">Export</button>
+            <label for="import-file" class="logout-btn" style="cursor:pointer;padding:8px 12px;border-radius:8px;">Import</label>
+            <input id="import-file" type="file" accept="application/json" style="display:none;" />
+            <button id="clear-btn" class="logout-btn" title="Clear all tasks">Clear</button>
+        </div>
+        <div class="user-info">
+            <span id="user-name">User</span>
+            <button class="logout-btn" id="logout-btn">Logout</button>
+        </div>
+    </div>
+
+    <!-- Kanban Board -->
+    <div class="kanban-board" id="kanban-board">
+        <!-- Columns will be rendered here -->
+    </div>
+
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite !important;
+        }
+    </style>
+
+    <script type="module" src="/js/kanban-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Kanban Board</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-container">
+    <!-- Animated background decorations -->
+   
+    <div class="auth-box">
+        <div style="text-align: center; margin-bottom: 10px;">
+            <span style="font-size: 40px;">📋</span>
+        </div>
+        <h1 style="text-align: center; margin-bottom: 10px; color: #333; font-size: 28px;">Create Account</h1>
+        <p style="text-align: center; color: #666; margin-bottom: 30px; font-size: 14px;">Join us to manage your tasks efficiently</p>
+        
+        <form id="signup-form">
+            <div class="form-group">
+                <label class="form-label" for="fullname">Full Name</label>
+                <input 
+                    type="text" 
+                    id="fullname" 
+                    class="form-input" 
+                    placeholder="John Doe"
+                    required
+                />
+                <div class="error-message" id="fullname-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    class="form-input" 
+                    placeholder="you@example.com"
+                    required
+                />
+                <div class="error-message" id="email-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    class="form-input" 
+                    placeholder="At least 6 characters"
+                    required
+                />
+                <div class="error-message" id="password-error"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="confirm-password">Confirm Password</label>
+                <input 
+                    type="password" 
+                    id="confirm-password" 
+                    class="form-input" 
+                    placeholder="Confirm your password"
+                    required
+                />
+                <div class="error-message" id="confirm-error"></div>
+            </div>
+
+            <button type="submit" class="btn-primary">Sign Up</button>
+        </form>
+
+        <div class="auth-link">
+            Already have an account? <a href="/login.html">Login here</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { authManager } from '/js/auth.js';
+
+        const form = document.getElementById('signup-form');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Clear all errors
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.classList.remove('show');
+                el.textContent = '';
+            });
+
+            const fullName = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            // Validation
+            let hasError = false;
+
+            if (!fullName.trim()) {
+                showError('fullname-error', 'Full name is required');
+                hasError = true;
+            }
+
+            if (!email.trim()) {
+                showError('email-error', 'Email is required');
+                hasError = true;
+            } else if (!isValidEmail(email)) {
+                showError('email-error', 'Please enter a valid email');
+                hasError = true;
+            }
+
+            if (!password) {
+                showError('password-error', 'Password is required');
+                hasError = true;
+            } else if (password.length < 6) {
+                showError('password-error', 'Password must be at least 6 characters');
+                hasError = true;
+            }
+
+            if (password !== confirmPassword) {
+                showError('confirm-error', 'Passwords do not match');
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            // Attempt signup
+            const result = await authManager.signup(email, password, fullName);
+            if (result.success) {
+                showSuccess('Signup successful! Redirecting to login...');
+                setTimeout(() => { window.location.href = '/login.html'; }, 1500);
+            } else {
+                showError('email-error', result.message || 'Signup failed');
+            }
+        });
+
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.classList.add('show');
+        }
+
+        function showSuccess(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.style.background = '#28a745';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
